@@ -1,0 +1,22 @@
+# Public repository. New datasets, outputs and credentials are private by default.
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/references.bib
+!/docs/
+!/docs/*.md
+!/autodl_starter/
+!/autodl_starter/.gitignore
+!/autodl_starter/*.py
+!/autodl_starter/configs/
+!/autodl_starter/configs/*.yaml
+!/autodl_starter/mock/
+!/autodl_starter/mock/smoke.json
+!/autodl_starter/mock/dataset_info.json
+!/autodl_starter/templates/
+!/autodl_starter/templates/dataset_info.json
+!/scripts/
+!/scripts/*.sh
+!/tests/
+!/tests/test_*.py
