@@ -1,0 +1,12 @@
+__pycache__/
+.env
+.venv/
+prepared/
+raw/
+runs/
+models/
+private/
+*.dta
+*.sav
+*.parquet
+*.safetensors

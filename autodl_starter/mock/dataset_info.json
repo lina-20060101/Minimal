@@ -1,0 +1,11 @@
+{
+  "charls_smoke": {
+    "file_name": "smoke.json",
+    "formatting": "alpaca",
+    "columns": {
+      "prompt": "instruction",
+      "query": "input",
+      "response": "output"
+    }
+  }
+}
