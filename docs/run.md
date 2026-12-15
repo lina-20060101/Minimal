@@ -59,6 +59,8 @@ sha256sum "$RUN"/models/Qwen2.5-7B-Instruct/*.safetensors > "$RUN/logs/base.sha2
 
 ## 3　只跑 10 步虚构数据
 
+如果已经用 `run_m0.sh` 跑通 M0，建议使用 [单文件试训与联调步骤](first-qlora.md)，可直接跳过上面的训练环境安装。以下手动方式适用于已配置好 LLaMA-Factory 的环境，两种方式选一种即可。
+
 ```bash
 cd "$RUN/repo"
 bash scripts/train.sh smoke

@@ -9,7 +9,7 @@ BASE="$RUN/models/Qwen2.5-7B-Instruct"
 case "${1:-}" in
   smoke)
     data="$PWD/autodl_starter/mock"
-    out="$RUN/runs/smoke"
+    out="${SMOKE_OUT:-$RUN/runs/smoke}"
     files=("$data/smoke.json")
     ;;
   full)
@@ -26,7 +26,11 @@ python -c 'import torch; assert torch.cuda.is_available() and torch.cuda.is_bf16
 python autodl_starter/check_length.py --base "$BASE" --limit "$limit" "${files[@]}"
 mkdir -p "$RUN/logs" "$RUN/runs"
 log="$RUN/logs/${1}_$(date -u +%Y%m%dT%H%M%SZ)"
-git rev-parse HEAD > "$log.commit"
+if [[ -f .bundle-revision ]]; then
+  cat .bundle-revision > "$log.commit"
+else
+  git rev-parse HEAD > "$log.commit"
+fi
 python -m pip freeze > "$log.versions"
 sha256sum "$config" "$data/dataset_info.json" "${files[@]}" > "$log.sha256"
 llamafactory-cli train "$config" "model_name_or_path=$BASE" "dataset_dir=$data" "output_dir=$out" 2>&1 | tee "$log.txt"

@@ -11,6 +11,7 @@
 | [模型设计与研究判据](docs/protocol.md) | 训练任务、对照组、真人盲评与变量缩减顺序 |
 | [CHARLS 数据准备](docs/data.md) | 波次字段、审核表、分组清单、两级数据隔离 |
 | [VS Code 和 AutoDL 操作手册](docs/run.md) | 固定模型、10 步试跑、正式训练和部署 |
+| [M0 跑通后的首次 QLoRA 微调](docs/first-qlora.md) | 先用虚构样例训练，复查适配器，测试两个模型接口 |
 | [Elder-Sim 引用与接入](docs/elder-sim.md) | 论文写法、所需文件、n8n 接口及验收 |
 | [文献记录](references.bib) | 可直接导入文献管理器的 BibTeX |
 
