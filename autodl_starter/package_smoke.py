@@ -10,6 +10,7 @@ FILES = (
     "autodl_starter/configs/smoke_qlora.yaml", "autodl_starter/mock/dataset_info.json",
     "autodl_starter/mock/smoke.json", "autodl_starter/prepare.py", "autodl_starter/panel.py",
     "autodl_starter/check_length.py", "autodl_starter/smoke_backend.py", "autodl_starter/bridge.py",
+    "autodl_starter/training_env.py",
 )
 
 

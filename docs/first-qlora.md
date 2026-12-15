@@ -15,10 +15,15 @@ df -h /root/autodl-tmp
 bash run_qlora.sh
 ```
 
-默认目录为 `/root/autodl-tmp/charls_run`。脚本会校验 M0 的 11 个文件，单独创建 `qlora-env`，复用镜像的 PyTorch，安装 [LLaMA-Factory 0.9.4](https://pypi.org/project/llamafactory/0.9.4/)、Transformers 4.57.1、PEFT 0.17.1、bitsandbytes 0.46.1 等。需要能从实例访问 Python 包索引，建议留出至少 5 GiB 数据盘可用空间。不会重复下载模型。原来的 `m0-env` 保留。
+默认目录为 `/root/autodl-tmp/charls_run`。脚本校验 M0 的 11 个文件后，根据镜像的 PyTorch 选择训练环境。它会安装 [LLaMA-Factory 0.9.4](https://pypi.org/project/llamafactory/0.9.4/)、Transformers 4.57.1、PEFT 0.17.1、bitsandbytes 0.46.1 等。需要能从实例访问 Python 包索引。原来的 `m0-env` 和基座文件保持不变。
+
+- 镜像的 PyTorch 达到 2.4 时，使用 `qlora-env` 复用镜像的 PyTorch，建议留出至少 5 GiB。
+- 镜像的 PyTorch 低于 2.4 时，例如 `2.3.0+cu121`，旧脚本会因版本冲突出现 `ResolutionImpossible`。[训练框架要求 PyTorch ≥ 2.4](https://raw.githubusercontent.com/hiyouga/LlamaFactory/v0.9.4/pyproject.toml)。修正版在 `qlora-torch271-env` 中独立安装 PyTorch 2.7.1、torchvision 0.22.1、torchaudio 2.7.1 和相应的 CUDA 运行库。首次建议留出 16 GiB，原先安装失败的目录可以保留。
+- 使用修正版单文件时上传 `run_qlora_fix.sh`，运行 `bash /root/autodl-tmp/run_qlora_fix.sh`。后续执行 verify、serve 和 probe 时也用同一文件名。开头显示镜像的 2.3.0 是正常现象，训练时以 `TRAIN_TORCH_OK` 后的版本为准。
 
 | 终端标志 | 它说明什么 |
 | --- | --- |
+| `TRAIN_TORCH_OK` | 训练环境已能访问 GPU 和 BF16 |
 | `NF4_OK` | GPU 可以执行当前 4 位量化操作 |
 | `10/10` | 训练循环执行到第 10 步，仍需等待保存和复查 |
 | `ADAPTER_RELOAD_OK` | 独立进程加载保存的适配器，固定输入下的下一个词得分发生变化 |

@@ -34,6 +34,8 @@ python -m unittest discover -s tests -v
 
 ## 2　一次性准备训练环境
 
+已通过 M0 的实例可直接按 [首次微调](first-qlora.md) 在原机器上运行。如果镜像只有 PyTorch 2.3，修正版会建立独立的 `$RUN/qlora-torch271-env`。后续训练可使用 `source "$RUN/qlora-torch271-env/bin/activate"`，跳过下方手动安装和重复下载。正式运行前仍需保留版本和权重校验记录。
+
 建议选 Python 3.11 的 CUDA PyTorch 镜像。使用 [LLaMA-Factory v0.9.4](https://github.com/hiyouga/LlamaFactory/releases/tag/v0.9.4)，保留独立环境。使用新建模型目录，避免混入其他版本文件。
 
 ```bash
