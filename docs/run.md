@@ -2,6 +2,18 @@
 
 先用 README 中的本机虚构验证。需要训练时再租显卡。以下为 Linux 单卡示例，需 CUDA 版 PyTorch 和支持 BF16 的显卡。24 GB 可作为短输入试跑起点，正式全量画像所需显存与耗时须实测。检查数据使用、外部访谈许可和算力环境范围后，再决定真实训练放在哪里。
 
+## 首次开机，只跑 M0 基座
+
+先跑一次虚构中文问答，确认原始 Qwen2.5-7B-Instruct 可用。此步不需要训练集、适配器、vLLM 或 Elder-Sim。可以在 AutoDL 的 JupyterLab 中打开 `autodl-tmp` 文件夹，上传单个 [run_m0.sh](../scripts/run_m0.sh) 文件，打开 Terminal 运行以下命令。
+
+```bash
+bash /root/autodl-tmp/run_m0.sh
+```
+
+如果已克隆本仓库，在仓库根目录运行 `bash scripts/run_m0.sh` 即可。脚本复用镜像中的 CUDA PyTorch，建立独立的 `m0-env`，从魔搭下载并按 [Qwen 固定版本](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/tree/a09a35458c702b33eeacc393d103063234e8bc28) 校验 11 个推理文件。首次请预留至少 18 GiB 数据盘空间。普通下载中断后可重新运行同一命令。若提示校验失败，先检查来源和版本。
+
+出现中文回答和 `M0_OK` 表示单次 GPU 推理已完成，进程随即退出并释放显存。该结果无法验证真人一致性。实例仍需在控制台关机。后续正式准备训练时保留同一路径下的模型文件，按第 2 节建立训练环境即可。已用本脚本校验完整的模型可以跳过该节的 snapshot_download 代码块，仍需记录权重哈希。
+
 ## 1　连接到实例
 
 VS Code 安装 Remote - SSH。按 Ctrl+Shift+P，选择 `Remote-SSH: Add New SSH Host`，输入 AutoDL 控制台生成的 SSH 命令。连接后选择 Linux，在**远程终端**执行。每次新开终端都重设 RUN，并进入仓库目录。
